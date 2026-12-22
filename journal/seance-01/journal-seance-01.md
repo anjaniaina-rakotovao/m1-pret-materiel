@@ -35,8 +35,8 @@ Une ligne par étape, remplie pendant le travail.
 | 25 min | 1 | remplissage d'une structure d'une page html  | certains partie sont remplis automatiquement avant quand j'utilisais encore l'IA surtout dans les header, comme le lang et avant je ne savais même pas la vrai structure des pages html | lang comme langue des pages et suivre le structure header, footer, main, nav|
 |10 min | 2 |remplis les types et name de certains partie vide, comme les type mails| | |
 | 1h30min| 3 | bootstrap des pages |recherche de chaque css dans le documentations | |
-| | 4 | | | |
-| | 5 | | | |
+| 15min | 4 | capture des écrans| | |
+|1h | 5 | page détail.html| transferer les css classe du badge vers l'autre page|utiliser .classList |
 | | 6 | | | |
 
 ### Questions posées par le TP
@@ -117,6 +117,16 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Réponse rejetée ou modifiée** : ce réponse car on ne peut uiliser deux navbar, bootstrap gère déja cela
 - **Vérification effectuée** :
 - **Apprentissage** :navbar navbar-expand-lg  vérifie déjà cette utilisation mais pas besoin de deux navbar, si l'écran diminue l'affichage utilise la vesrion mobile par défaut
+
+### Échange n° 7
+
+- **Partie / niveau** : partie 5 niveau 2
+- **Essai seul avant le prompt** : 9 min
+- **Prompt envoyé** :comment transmettre des données sur html dans un autre page et comment les recevoir ?
+- **Réponse retenue** : get et javasript / post et php / via localstorage
+- **Réponse rejetée ou modifiée** :
+- **Vérification effectuée** :
+- **Apprentissage** :les données sont souvent envoyés via des post pour être plus pratique, necessitant un php
 
 ---
 
