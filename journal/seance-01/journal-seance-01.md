@@ -34,7 +34,7 @@ Une ligne par étape, remplie pendant le travail.
 |---|---|---|---|---|
 | 25 min | 1 | remplissage d'une structure d'une page html  | certains partie sont remplis automatiquement avant quand j'utilisais encore l'IA surtout dans les header, comme le lang et avant je ne savais même pas la vrai structure des pages html | lang comme langue des pages et suivre le structure header, footer, main, nav|
 |10 min | 2 |remplis les types et name de certains partie vide, comme les type mails| | |
-| | 3 | | | |
+| 1h30min| 3 | bootstrap des pages |recherche de chaque css dans le documentations | |
 | | 4 | | | |
 | | 5 | | | |
 | | 6 | | | |
@@ -98,7 +98,25 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Vérification effectuée** :
 - **Apprentissage** :ne pas oublier de mettre meta viewport car la page peut va suivre la taille de celui ci selon l'écran
 
+### Échange n° 5
 
+- **Partie / niveau** : partie 3 niveau 2
+- **Essai seul avant le prompt** : 6 min
+- **Prompt envoyé** :que veut dire cette phrase Barre responsive avec marque, 2 liens, bouton de repli sur mobile, lien de la page courante visible
+- **Réponse retenue** : responsive adapté pour chaque type d'ecran, marque c'est le logo
+- **Réponse rejetée ou modifiée** :
+- **Vérification effectuée** :
+- **Apprentissage** :barre responsive = barre flexible
+
+### Échange n° 6
+
+- **Partie / niveau** : partie 3 niveau 2
+- **Essai seul avant le prompt** : 6 min
+- **Prompt envoyé** :si j'ai deux type de navbar, comment je dit au code html pour un mobile je veut utiliser cela et pour desktop cela ?
+- **Réponse retenue** : avoir 2 navbar, associer selon le css
+- **Réponse rejetée ou modifiée** : ce réponse car on ne peut uiliser deux navbar, bootstrap gère déja cela
+- **Vérification effectuée** :
+- **Apprentissage** :navbar navbar-expand-lg  vérifie déjà cette utilisation mais pas besoin de deux navbar, si l'écran diminue l'affichage utilise la vesrion mobile par défaut
 
 ---
 
