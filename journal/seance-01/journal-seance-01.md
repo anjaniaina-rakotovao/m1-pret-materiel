@@ -5,10 +5,10 @@
 | **Numéro ETU** | `ETU003160` | 
 | **Nom et prénom** | `RAKOTOVAO Anjaniaina`| 
 | **Date** | `22 Décembre 2026`|
-| **Durée réelle** | |
-| **Dépôt public** | |
+| **Durée réelle** | 4h40 |
+| **Dépôt public** | https://github.com/anjaniaina-rakotovao/m1-pret-materiel.git |
 | **Chemin de ce journal** | `journal/seance-01/journal-seance-01.md` |
-| **Dernier commit** | |
+| **Dernier commit** | séance 1, partie 6 |
 
 ---
 
@@ -37,7 +37,7 @@ Une ligne par étape, remplie pendant le travail.
 | 1h30min| 3 | bootstrap des pages |recherche de chaque css dans le documentations | |
 | 15min | 4 | capture des écrans| | |
 |1h | 5 | page détail.html| transferer les css classe du badge vers l'autre page|utiliser .classList |
-| | 6 | | | |
+|20| 6 |mode sombre | comment changer le theme le couleur de tout| bootstrap montre déja son thème donc on prend le theme actuel et le change à son oppsé et ça se repète apres |
 
 ### Questions posées par le TP
 
@@ -128,6 +128,15 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Vérification effectuée** :
 - **Apprentissage** :les données sont souvent envoyés via des post pour être plus pratique, necessitant un php
 
+### Échange n° 8
+
+- **Partie / niveau** : partie 6 niveau 3
+- **Essai seul avant le prompt** : 0 min
+- **Prompt envoyé** :comment savoir le theme actuel d'un fichier html, et est ce que les couleurs se basculent automatiquement?
+- **Réponse retenue** : get et javasript / post et php / via localstorage
+- **Réponse rejetée ou modifiée** : getAttribute("data-bs-theme")
+- **Vérification effectuée** :
+- **Apprentissage** :pas besoin de réécrire tout les couleurs des composant, bootstrap a déjà son thème et les coulurs se basculent automatiquement
 ---
 
 ## 4. Erreurs et corrections
@@ -140,10 +149,10 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ## 5. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :
-- **Démarche suivie** :
+- **Défi choisi** (A, B, C ou D) : A
+- **Démarche suivie** : prendre le theme actuele de la page, changer ensuite avec son opposé, et de même dans le cas contraire, se base toujours du theme actuel
 - **Résultat** (captures dans `journal/seance-01/captures/`) :
-- **Limites constatées** :
+- **Limites constatées** : pour certains couleurs qui ne proviennent pas du boostrap, ou les couleurs qu'on veut personnaliser
 
 Pour le défi C (Tailwind), complétez la comparaison :
 
@@ -160,47 +169,51 @@ Pour le défi C (Tailwind), complétez la comparaison :
 
 **1. Quatre balises sémantiques de structure et leur rôle**
 
-> 
+> leurs rôles je peux dire que leurs comportements ne change pas, mais c'est une manière d'organiser le code et ne pas se perdre
+header: limiter les en têtes
+main:limiter le contenu principal
+footer:limiter les piedns de pages
+nav:limiter les pages de navigations
 
 **2. Pourquoi associer `label` et champ avec `for` et `id` ?**
 
-> 
+> pou savoir quel champ est associé à celui ci, jsute en touchant le label, si jamais la page est désorganisé. id est surtout pour les contenus internes, label pour le champ
 
 **3. Effet de `col-md-6` à 500 px, puis à 900 px**
 
-> 
+> l'espacement entre les colonnes ne marche pas encore avant 500px, seuelemnt apres 900 que l'espacement entre les colonnes s'applique
 
 **4. Différence entre `container` et `container-fluid`**
 
-> 
+> container permet de décaler avec des marges, container-fluid commence du début gauche de la page.
 
 **5. Priorité entre `style.css` et Bootstrap pour une même propriété**
 
-> 
+> bootsrap passe avant car il se charge de l'affichage mais c'est après qu'on choisi les vrais personnalisation
 
 **6. Intérêt et coût d'un framework CSS**
 
-> 
+> intéret , c'est que les affichages sont nettes, faciles à utiliser pour facilter les affichages responsives, par contre difficulté de personnalisation
 
 ---
 
 ## 7. Bilan
 
-- **Une notion maintenant claire** :
-- **Une notion encore floue** :
+- **Une notion maintenant claire** :structure des pages et utilisation de bootstrap déjà existant
+- **Une notion encore floue** :javascript
 - **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :
-- **Part du travail assistée par l'IA** (estimation en %) :
+- **Part du travail assistée par l'IA** (estimation en %) :75%
 - **Question à poser en début de séance 2** :
 
 ### Niveau perçu après la séance
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Structure d'une page HTML | ☐ | ☐ | ☐ | ☐ |
-| Formulaire HTML | ☐ | ☐ | ☐ | ☐ |
-| CSS (sélecteurs, boîte, priorité) | ☐ | ☐ | ☐ | ☐ |
-| Grille Bootstrap | ☐ | ☐ | ☐ | ☐ |
-| Tests responsive | ☐ | ☐ | ☐ | ☐ |
+| Structure d'une page HTML | ☐ | ☐ | ☐ | X |
+| Formulaire HTML | ☐ | ☐ | X | ☐ |
+| CSS (sélecteurs, boîte, priorité) | ☐ | X | ☐ | ☐ |
+| Grille Bootstrap | ☐ | X | ☐ | ☐ |
+| Tests responsive | ☐ | X | ☐ | ☐ |
 
 ---
 
