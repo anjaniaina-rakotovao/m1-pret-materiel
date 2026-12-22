@@ -32,7 +32,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
 | 30 min | 1 | remplissage des cases vides |completer les parties vides du PDO | documentation sur PDO |
-| | 2 | | | |
+| 25 min| 2 | utilisation du boucle et condition dans l'affichage des listes | | |
 | | 3 | | | |
 | | 4 | | | |
 | | 5 | | | |
