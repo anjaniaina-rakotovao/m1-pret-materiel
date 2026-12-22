@@ -1,3 +1,47 @@
+<?php
+require __DIR__ . '/inc/db.php';
+$pdo = connecter();
+$equipements = $pdo->query('SELECT * FROM equipements WHERE etat= "Disponible" ORDER BY reference')->fetchAll();
+
+$equipementid = $_GET['equipement'] ?? null;
+$equipementpreselectionneanswer = false;
+if ($equipementid !== null) {
+    $stmt = $pdo->prepare('SELECT * FROM equipements WHERE id = :id');
+    $stmt->execute(['id' => $equipementid]);
+
+    $equipementpreselectionneanswer = $stmt->fetch();
+}
+$erreurs = [];
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+
+    $nom = trim($_POST['emprunteur'] ?? '');
+    $email = trim($_POST['email'] ?? '');
+    $equipementid = $_POST['equipement'] ?? '';
+    $date_sortie = $_POST['date_sortie'] ?? '';
+    $date_retour = $_POST['date_retour'] ?? '';
+
+    if ($nom === '') {
+        $erreurs[] = "Le nom de l'emprunteur est obligatoire.";
+    }
+
+    if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        $erreurs[] = "L'adresse e-mail est invalide.";
+    }
+    if ($date_sortie === '') {
+        $erreurs[] = "La date de sortie est obligatoire.";
+    }
+
+    if ($date_retour === '') {
+        $erreurs[] = "La date de retour est obligatoire.";
+    }
+    if ($date_sortie !== '' && $date_retour !== '') {
+        if ($date_retour < $date_sortie) {
+            $erreurs[] = "La date de retour ne peut pas être antérieure à la date de sortie.";
+        }
+    }
+}
+?>
 <!DOCTYPE html>
 <html lang="fr">
 
@@ -45,7 +89,16 @@
     </header>
     <main class="container">
         <h2>Nouveau prêt</h2>
-        <form action="#" method="post">
+        <?php if (!empty($erreurs)): ?>
+            <div class="alert alert-danger">
+                <ul>
+                    <?php foreach ($erreurs as $erreur): ?>
+                        <li><?= e($erreur) ?></li>
+                    <?php endforeach; ?>
+                </ul>
+            </div>
+        <?php endif; ?>
+        <form action="" method="post">
 
             <label for="emprunteur">Nom de l'emprunteur</label>
             <input type="text" id="emprunteur" name="emprunteur" class="form-control" required>
@@ -54,10 +107,32 @@
             <input type="email" id="email" name="email" class="form-control" required>
 
             <label for="equipement">Équipement</label>
-            <select id="equipement" name="equipement" class="form-control">
-                <option value="VP-001">Vidéoprojecteur</option>
-                <option value="VP-002">Ecran</option>
-                <option value="VP-003">cable rj45</option>
+            <label for="equipement">Équipement</label>
+
+            <select id="equipement" name="equipement" class="form-control" required>
+
+                <?php if ($equipementpreselectionneanswer): ?>
+
+                    <option value="<?= (int) $equipementpreselectionneanswer['id'] ?>" selected>
+                        <?= e($equipementpreselectionneanswer['designation']) ?>
+                    </option>
+
+                <?php elseif (empty($equipements)): ?>
+
+                    <option value="">Aucun équipement disponible</option>
+
+                <?php else: ?>
+
+                    <option value="">Choisir un équipement</option>
+
+                    <?php foreach ($equipements as $eq): ?>
+                        <option value="<?= (int) $eq['id'] ?>">
+                            <?= e($eq['designation']) ?>
+                        </option>
+                    <?php endforeach; ?>
+
+                <?php endif; ?>
+
             </select>
 
             <div class="row">

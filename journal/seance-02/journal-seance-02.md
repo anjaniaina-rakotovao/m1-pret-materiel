@@ -170,6 +170,16 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Réponse rejetée ou modifiée** :
 - **Vérification effectuée** :
 - **Apprentissage** :on peut le mettre directement apres l'url pour le sphp lancé directement dans le terminal
+
+### Échange n° 7
+
+- **Partie / niveau** :Partie 2 , niveau 2
+- **Essai seul avant le prompt** :19min
+- **Prompt envoyé** : comment faire un query pdo selon un variable comme parametre ?
+- **Réponse retenue** : utiliser pdo prepare et c'est dans execute que l'on insere le parametre
+- **Réponse rejetée ou modifiée** :
+- **Vérification effectuée** :
+- **Apprentissage** :difference entre query; prepare
 --- 
 ## 6. Erreurs et corrections
 
