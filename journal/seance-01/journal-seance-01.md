@@ -51,7 +51,7 @@ Une ligne par étape, remplie pendant le travail.
 
 **Partie 4 : à quelle largeur la navigation se replie-t-elle ? Quelle classe commande ce seuil ?**
 
-> Réponse :
+> Réponse :la largeur se replie en dessous de 992px, c'est la classe navbar navbar-expand-lg
 
 ---
 
