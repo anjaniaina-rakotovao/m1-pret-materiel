@@ -43,7 +43,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 **Partie 1 : quelle différence de comportement entre `php init.php` lancé une première fois et une seconde fois ? Quel rôle joue `PDO::ERRMODE_EXCEPTION` ? Pourquoi le fichier `.sqlite` n'est-il pas versionné ?**
 
-> Réponse :
+> Réponse :la difference c'est que dans la deuxième pfp init les contenus de la base a été réecris mais ce n'est pas la première initialisation, c'est à dire que le premier php init écrit dans la base, et les autres effacent et réécris. le pdo errmode sert à montrer les erreurs dans les requêtes lancées.Le fichier .sqlite n'est pas versionné parce que c'est la base elle même, elle peut changer à chaque fois, c'est aussi une histoire de confidentialité .A la place on enregistre .sql
 
 **Partie 2 : quelle différence entre `<?= ... ?>` et `<?php echo ... ?>` ? Pourquoi `(int)` devant `$eq['id']` ?**
 
