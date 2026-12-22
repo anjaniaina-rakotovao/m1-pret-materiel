@@ -14,7 +14,7 @@
         <h1 class="container py-3">Prêt de matériel</h1>
         <nav class="navbar navbar-expand-lg">
             <div class="container">
-                <a class="navbar-brand" href="index.html">marque</a>
+                <a class="navbar-brand" href="index.php">marque</a>
 
                 <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#navbarNavMenu"
                     aria-controls="navbarNavMenu" aria-label="Toggle navigation">
@@ -32,10 +32,10 @@
                     <div class="offcanvas-body">
                         <ul class="navbar-nav nav-pills">
                             <li class="nav-item">
-                                <a class="nav-link" href="liste.html">Équipements</a>
+                                <a class="nav-link" href="liste.php">Équipements</a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link active" aria-current="page" href="formulaire.html">Nouveau prêt</a>
+                                <a class="nav-link active" aria-current="page" href="formulaire.php">Nouveau prêt</a>
                             </li>
                         </ul>
                     </div>

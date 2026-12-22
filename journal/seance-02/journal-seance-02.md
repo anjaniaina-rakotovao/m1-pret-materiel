@@ -31,7 +31,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
-| | 1 | | | |
+| 30 min | 1 | remplissage des cases vides |completer les parties vides du PDO | documentation sur PDO |
 | | 2 | | | |
 | | 3 | | | |
 | | 4 | | | |
@@ -102,26 +102,43 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt** (durée, résultat) :
-- **Prompt envoyé** :
-- **Réponse retenue** (résumé) :
-- **Réponse rejetée ou modifiée**, avec la raison :
-- **Vérification effectuée** (documentation PHP, test dans le navigateur, relecture du code) :
-- **Apprentissage** (une phrase, avec vos mots) :
+- **Partie / niveau** :Partie 1 , niveau 1
+- **Essai seul avant le prompt** : 6, reference sans S
+- **Prompt envoyé** :comment appliquer le foreign key dans une base ?
+- **Réponse retenue** :REFERENCES + la colonne et table associé
+- **Réponse rejetée ou modifiée**:
+- **Vérification effectuée** :
+- **Apprentissage**  : references pour associer les clés étrangères
 
 ### Échange n° 2
 
-- **Partie / niveau** :
-- **Essai seul avant le prompt** :
-- **Prompt envoyé** :
-- **Réponse retenue** :
+- **Partie / niveau** :Partie 1 , niveau 1
+- **Essai seul avant le prompt** :8min
+- **Prompt envoyé** : comment initialiser un pdo? pour un dbfile déjà existant ?
+- **Réponse retenue** :on indique dedans le type de base où l'on veut connecter
+- **Réponse rejetée ou modifiée** :
+- **Vérification effectuée** :
+- **Apprentissage** :quand on crée le pdo, on insere la base et le fichier de la base associé si psqlite
+
+### Échange n° 2
+
+- **Partie / niveau** :Partie 1 , niveau 1
+- **Essai seul avant le prompt** :8min
+- **Prompt envoyé** : comment initialiser un pdo? pour un dbfile déjà existant ?
+- **Réponse retenue** :on indique dedans le type de base où l'on veut connecter
+- **Réponse rejetée ou modifiée** :
+- **Vérification effectuée** :
+- **Apprentissage** :quand on crée le pdo, on insere la base et le fichier de la base associé si psqlite
+
+### Échange n° 3
+
+- **Partie / niveau** :Partie 1 , niveau 1
+- **Essai seul avant le prompt** :8min
+- **Prompt envoyé** : quand on initialise la base pdo, avant les requête, et qu'on a un fichier .sql avec les prompts, comment obtenir le contenu de ce fichier .sql
+- **Réponse retenue** :exec, pour excuter ce qu'il y a dedans
 - **Réponse rejetée ou modifiée** :
 - **Vérification effectuée** :
 - **Apprentissage** :
-
-*(Dupliquez le bloc autant de fois que nécessaire.)*
-
 ---
 
 ## 6. Erreurs et corrections

@@ -14,7 +14,7 @@
         <h1 class="container py-3">Prêt de matériel</h1>
         <nav class="navbar navbar-expand-lg ">
             <div class="container">
-                <a class="navbar-brand" href="index.html">marque</a>
+                <a class="navbar-brand" href="index.php">marque</a>
 
                 <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#navbarNavMenu"
                     aria-controls="navbarNavMenu" aria-label="Toggle navigation">
@@ -32,10 +32,10 @@
                     <div class="offcanvas-body">
                         <ul class="navbar-nav nav-pills">
                             <li class="nav-item">
-                                <a class="nav-link active" href="liste.html">Équipements</a>
+                                <a class="nav-link active" href="liste.php">Équipements</a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link" aria-current="page" href="formulaire.html">Nouveau prêt</a>
+                                <a class="nav-link" aria-current="page" href="formulaire.php">Nouveau prêt</a>
                             </li>
                         </ul>
                     </div>
@@ -62,21 +62,21 @@
                     <td>VP-001</td>
                     <td>Vidéoprojecteur</td>
                     <td><span class="badge bg-danger">Disponible</span></td>
-                    <td><a href="detail.html?reference=VP-001&designation=Vidéoprojecteur&etat=disponible&classe=badge%20bg-danger"
+                    <td><a href="detail.php?reference=VP-001&designation=Vidéoprojecteur&etat=disponible&classe=badge%20bg-danger"
                             class="btn btn-sm btn-outline-primary">Voir</a></td>
                 </tr>
                 <tr>
                     <td>VP-002</td>
                     <td>Ecran</td>
                     <td><span class="badge bg-warning">Disponible</span></td>
-                    <td><a href="detail.html?reference=VP-002&designation=Ecran&etat=disponible&classe=badge%20bg-warning"
+                    <td><a href="detail.php?reference=VP-002&designation=Ecran&etat=disponible&classe=badge%20bg-warning"
                             class="btn btn-sm btn-outline-primary">Voir</a></td>
                 </tr>
                 <tr>
                     <td>VP-003</td>
                     <td>cable rj45</td>
                     <td><span class="badge bg-success">Disponible</span></td>
-                    <td><a href="detail.html?reference=VP-003&designation=cable rj45&etat=disponible&classe=badge%20bg-success"
+                    <td><a href="detail.php?reference=VP-003&designation=cable rj45&etat=disponible&classe=badge%20bg-success"
                             class="btn btn-sm btn-outline-primary">Voir</a></td>
                 </tr>
             </tbody>
