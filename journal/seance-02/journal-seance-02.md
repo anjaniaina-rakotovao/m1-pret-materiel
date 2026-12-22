@@ -47,7 +47,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 **Partie 2 : quelle différence entre `<?= ... ?>` et `<?php echo ... ?>` ? Pourquoi `(int)` devant `$eq['id']` ?**
 
-> Réponse :
+> Réponse :<?= ... ?> et <?php echo ... ?> sont les mêmes car ils fassent toute echo des contenus du php, on met int avant id car les contenus reçu sont par défauts des chaînes d'articles 
 
 **Partie 3 : que se passe-t-il à l'actualisation (F5) après un enregistrement ? Le résultat serait-il le même sans redirection ?**
 
@@ -120,7 +120,7 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Vérification effectuée** :
 - **Apprentissage** :quand on crée le pdo, on insere la base et le fichier de la base associé si psqlite
 
-### Échange n° 2
+### Échange n° 3
 
 - **Partie / niveau** :Partie 1 , niveau 1
 - **Essai seul avant le prompt** :8min
@@ -130,7 +130,7 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Vérification effectuée** :
 - **Apprentissage** :quand on crée le pdo, on insere la base et le fichier de la base associé si psqlite
 
-### Échange n° 3
+### Échange n° 4
 
 - **Partie / niveau** :Partie 1 , niveau 1
 - **Essai seul avant le prompt** :8min
@@ -141,6 +141,36 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Apprentissage** :
 ---
 
+### Échange n° 5
+
+- **Partie / niveau** :Partie 2 , niveau 1
+- **Essai seul avant le prompt** :10min
+- **Prompt envoyé** : comment montrer dans un html le contenu obtenu via php avant la variable?
+- **Réponse retenue** :le type de retour qu'on veut adapter selon les réponses
+- **Réponse rejetée ou modifiée** :
+- **Vérification effectuée** :
+- **Apprentissage** :
+
+### Échange n° 6
+
+- **Partie / niveau** :Partie 2 , niveau 1
+- **Essai seul avant le prompt** :10min
+- **Prompt envoyé** : comment écrire des condition dans php?
+- **Réponse retenue** :direct dnas le php
+- **Réponse rejetée ou modifiée** :
+- **Vérification effectuée** :
+- **Apprentissage** :if se tremine avec endif, il peut être écrit diremnect en dehors des balises
+
+### Échange n° 7
+
+- **Partie / niveau** :Partie 2 , niveau 1
+- **Essai seul avant le prompt** :20min
+- **Prompt envoyé** : comment teste une page direct de php si je n'utilise pas xampp?
+- **Réponse retenue** :lancer sur le port 8000 et sur le lien y insérer directement le nom du fichier
+- **Réponse rejetée ou modifiée** :
+- **Vérification effectuée** :
+- **Apprentissage** :on peut le mettre directement apres l'url pour le sphp lancé directement dans le terminal
+--- 
 ## 6. Erreurs et corrections
 
 Message d'erreur PHP ou SQL copié exactement, avec le fichier et la ligne indiqués.

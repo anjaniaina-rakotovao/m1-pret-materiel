@@ -1,3 +1,10 @@
+<?php
+require __DIR__ . '/inc/db.php';
+
+$pdo = connecter();
+$equipements = $pdo->query('SELECT * FROM equipements ORDER BY reference')->fetchAll();
+?>
+
 <!DOCTYPE html>
 <html lang="fr">
 
@@ -58,27 +65,40 @@
                 </tr>
             </thead>
             <tbody>
-                <tr>
-                    <td>VP-001</td>
-                    <td>Vidéoprojecteur</td>
-                    <td><span class="badge bg-danger">Disponible</span></td>
-                    <td><a href="detail.php?reference=VP-001&designation=Vidéoprojecteur&etat=disponible&classe=badge%20bg-danger"
-                            class="btn btn-sm btn-outline-primary">Voir</a></td>
-                </tr>
-                <tr>
-                    <td>VP-002</td>
-                    <td>Ecran</td>
-                    <td><span class="badge bg-warning">Disponible</span></td>
-                    <td><a href="detail.php?reference=VP-002&designation=Ecran&etat=disponible&classe=badge%20bg-warning"
-                            class="btn btn-sm btn-outline-primary">Voir</a></td>
-                </tr>
-                <tr>
-                    <td>VP-003</td>
-                    <td>cable rj45</td>
-                    <td><span class="badge bg-success">Disponible</span></td>
-                    <td><a href="detail.php?reference=VP-003&designation=cable rj45&etat=disponible&classe=badge%20bg-success"
-                            class="btn btn-sm btn-outline-primary">Voir</a></td>
-                </tr>
+            <tbody>
+                <?php if (empty($equipements)): ?>
+
+                    <tr>
+                        <td colspan="4" class="text-center text-muted">
+                            Aucun équipement
+                        </td>
+                    </tr>
+                <?php else: ?>
+                    <?php foreach ($equipements as $eq): ?>
+                        <tr>
+                            <td><?= htmlspecialchars($eq['reference']) ?></td>
+                            <td><?= htmlspecialchars($eq['designation']) ?></td>
+                            <td>
+                                <?php
+                                if ($eq['etat'] == 'Disponible') {
+                                    $couleur = 'bg-success';
+                                } elseif ($eq['etat'] == 'Prêté') {
+                                    $couleur = 'bg-warning text-dark';
+                                } elseif ($eq['etat'] == 'En panne') {
+                                    $couleur = 'bg-danger';
+                                } else {
+                                    $couleur = 'bg-secondary';
+                                }
+                                ?>
+                                <span class="badge <?= $couleur ?>">
+                                    <?= e($eq['etat']) ?>
+                                </span>
+                            </td>
+                            <td><a class="btn btn-sm btn-outline-primary" href="detail.php?id=<?= (int) $eq['id'] ?>">Voir</a>
+                            </td>
+                        </tr>
+                    <?php endforeach; ?>
+                <?php endif; ?>
             </tbody>
         </table>
     </main>
