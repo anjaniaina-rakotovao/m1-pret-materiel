@@ -212,6 +212,16 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Réponse rejetée ou modifiée** :
 - **Vérification effectuée** :
 - **Apprentissage** : 
+
+### Échange n° 11
+
+- **Partie / niveau** :Partie 3 , niveau 2
+- **Essai seul avant le prompt** :0
+- **Prompt envoyé** : comment faire des redirections vers une page dans php?
+- **Réponse retenue** : header('Location: fichier')
+- **Réponse rejetée ou modifiée** :
+- **Vérification effectuée** :
+- **Apprentissage** : 
 --- 
 
 
