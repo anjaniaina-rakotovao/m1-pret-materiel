@@ -33,7 +33,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 |---|---|---|---|---|
 | 30 min | 1 | remplissage des cases vides |completer les parties vides du PDO | documentation sur PDO |
 | 25 min| 2 | utilisation du boucle et condition dans l'affichage des listes | | |
-| | 3 | | | |
+|87 | 3 | | | |
 | | 4 | | | |
 | | 5 | | | |
 | | 6 | | | |
@@ -180,14 +180,48 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Réponse rejetée ou modifiée** :
 - **Vérification effectuée** :
 - **Apprentissage** :difference entre query; prepare
+
+
+### Échange n° 8
+
+- **Partie / niveau** :Partie 3 , niveau 2
+- **Essai seul avant le prompt** :
+- **Prompt envoyé** : comment stocker les valeurs anciennes valeurs d'une formulaire dans php  seulement pour une condition?
+- **Réponse retenue** : ajouter les conditions directement dans le value, de cette manière dans le input <?= $condition ? $ancienneValeur : '' ?>
+- **Réponse rejetée ou modifiée** :
+- **Vérification effectuée** :
+- **Apprentissage** : les conditions ne sont pas à mettre dans le moteru mais peuvent être inséré direcemtent dans le input
+
+
+### Échange n° 9
+
+- **Partie / niveau** :Partie 3 , niveau 2
+- **Essai seul avant le prompt** :25
+- **Prompt envoyé** : comment garder les valeurs d'un select du coup de cette même maniere ? et de text area?
+- **Réponse retenue** : pour un selct utuliser selected et pour text area directement dans la balise
+- **Réponse rejetée ou modifiée** :
+- **Vérification effectuée** :
+- **Apprentissage** : la mnière de mettre les value ne sont pas les même pour toutes les types de champs
+
+### Échange n° 10
+
+- **Partie / niveau** :Partie 3 , niveau 2
+- **Essai seul avant le prompt** :24
+- **Prompt envoyé** : comment faire des transaction en php
+- **Réponse retenue** : beginTransaction(), commit(), rollback()
+- **Réponse rejetée ou modifiée** :
+- **Vérification effectuée** :
+- **Apprentissage** : 
 --- 
+
+
 ## 6. Erreurs et corrections
 
 Message d'erreur PHP ou SQL copié exactement, avec le fichier et la ligne indiqués.
 
 | Message d'erreur exact | Cause trouvée | Correction | Comment l'éviter |
 |---|---|---|---|
-| | | | |
+| Fatal error: Uncaught PDOException: SQLSTATE[HY000]: General error: 25 column index out of range in /Users/zoelisoaanjaniaina/Documents/anjaniaina/master/sceance/m1-pret-materiel/seance-02/formulaire.php:47 Stack trace: #0 /Users/zoelisoaanjaniaina/Documents/anjaniaina/master/sceance/m1-pret-materiel/seance-02/formulaire.php(47): PDOStatement->execute(Array) #1 {main} thrown in /Users/zoelisoaanjaniaina/Documents/anjaniaina/master/sceance/m1-pret-materiel/seance-02/formulaire.php on line 47|faute de frappe dans les execute storie au lieur de sortie | changer en sortie | toujours vérifier |
 
 ---
 

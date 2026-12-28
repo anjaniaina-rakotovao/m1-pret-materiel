@@ -20,6 +20,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $equipementid = $_POST['equipement'] ?? '';
     $date_sortie = $_POST['date_sortie'] ?? '';
     $date_retour = $_POST['date_retour'] ?? '';
+    $remarques = $_POST['remarques'] ?? '';
+
 
     if ($nom === '') {
         $erreurs[] = "Le nom de l'emprunteur est obligatoire.";
@@ -38,6 +40,23 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($date_sortie !== '' && $date_retour !== '') {
         if ($date_retour < $date_sortie) {
             $erreurs[] = "La date de retour ne peut pas être antérieure à la date de sortie.";
+        }
+    }
+    if (empty($erreurs)) {
+        try {
+            $pdo->beginTransaction();
+            $stmt = $pdo->prepare('INSERT INTO prets (equipement_id, emprunteur, email, date_sortie, date_retour_prevue, remarques) VALUES (:id, :emprunteur, :email, :date_sortie, :date_retour_prevue, :remarques)');
+            $stmt->execute(['id' => $equipementid, 'emprunteur' => $nom, 'email' => $email, 'date_sortie' => $date_sortie, 'date_retour_prevue' => $date_retour, 'remarques' => $remarques]);
+
+            $stmt = $pdo->prepare('UPDATE equipements SET etat = "Prêté" WHERE id = :id');
+            $stmt->execute(['id' => $equipementid]);
+
+            $pdo->commit();
+        } catch (PDOException $e) {
+            if ($pdo->inTransaction()) {
+                $pdo->rollBack();
+            }
+            $erreurs[] = "Erreur lors de l'enregistrement : " . $e->getMessage();
         }
     }
 }
@@ -101,12 +120,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <form action="" method="post">
 
             <label for="emprunteur">Nom de l'emprunteur</label>
-            <input type="text" id="emprunteur" name="emprunteur" class="form-control" required>
+            <input type="text" id="emprunteur" name="emprunteur" class="form-control" value="<?= !empty($erreurs) ? e($nom) : '' ?>" required>
 
             <label for="email">E-mail</label>
-            <input type="email" id="email" name="email" class="form-control" required>
+            <input type="email" id="email" name="email" class="form-control" value="<?= !empty($erreurs) ? e($email) : '' ?>" required>
 
-            <label for="equipement">Équipement</label>
             <label for="equipement">Équipement</label>
 
             <select id="equipement" name="equipement" class="form-control" required>
@@ -126,7 +144,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     <option value="">Choisir un équipement</option>
 
                     <?php foreach ($equipements as $eq): ?>
-                        <option value="<?= (int) $eq['id'] ?>">
+                        <option value="<?= (int) $eq['id'] ?>"
+                            <?= !empty($erreurs)  && $equipementid == $eq['id'] ? 'selected' : '' ?>>
                             <?= e($eq['designation']) ?>
                         </option>
                     <?php endforeach; ?>
@@ -138,17 +157,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <div class="row">
                 <div class="col-md-6 mb-3">
                     <label for="date_sortie" class="form-label">Date de sortie</label>
-                    <input type="date" class="form-control" id="date_sortie" name="date_sortie" required>
+                    <input type="date" class="form-control" id="date_sortie" name="date_sortie" value="<?= !empty($erreurs) ? e($date_sortie) : '' ?>" required>
                 </div>
 
                 <div class="col-md-6 mb-3">
                     <label for="date_retour" class="form-label">Retour prévu</label>
-                    <input type="date" class="form-control" id="date_retour" name="date_retour" required>
+                    <input type="date" class="form-control" id="date_retour" name="date_retour" value="<?= !empty($erreurs) ? e($date_retour) : '' ?>" required>
                 </div>
             </div>
 
             <label for="remarques">Remarques</label>
-            <textarea id="remarques" name="remarques" rows="3" class="form-control"></textarea>
+            <textarea id="remarques" name="remarques" rows="3" class="form-control"> <?= !empty($erreurs) ? e($remarques) : '' ?> </textarea>
 
             <button type="submit" class="btn btn-primary w-100">Enregistrer le prêt</button>
         </form>
