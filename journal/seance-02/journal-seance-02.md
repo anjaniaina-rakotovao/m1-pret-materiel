@@ -5,10 +5,10 @@
 | **Numéro ETU** | ETU003160 |
 | **Nom et prénom** | RAKOTOVAO Anjaniaina|
 | **Date** | 28 Décembre 2026 |
-| **Durée réelle** | |
-| **Dépôt public** | |
+| **Durée réelle** | 5h55min |
+| **Dépôt public** | https://github.com/anjaniaina-rakotovao/m1-pret-materiel.git |
 | **Chemin de ce journal** | `journal/seance-02/journal-seance-02.md` |
-| **Dernier commit** | |
+| **Dernier commit** | git commit -m "Séance 2 : bilan  |
 | **Système et version de PHP** | Mac OS - PHP 8.5.9|
 
 ---
@@ -33,11 +33,11 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 |---|---|---|---|---|
 | 30 min | 1 | remplissage des cases vides |completer les parties vides du PDO | documentation sur PDO |
 | 25 min| 2 | utilisation du boucle et condition dans l'affichage des listes | | |
-|2h | 3 | réalisation du cahier de charge | | |
+|3h | 3 | réalisation du cahier de charge de fromulaire | | |
 |1h 2 min | 4 | ralisation du cahier de charge pour details.php| | |
 |17 min | 5 |éviter les répétitions en insérant require des deux nouveaux fichier header et footer, spécialement pour les parties répétitifs | | |
-| 33 | 6 | faire les champs de recherche| | |
-|10 | 7 | faire les recherches multicritères | | |
+| 33min | 6 | faire les champs de recherche| | |
+|10min | 7 | faire les recherches multicritères | | |
 
 ### Questions posées par le TP
 
