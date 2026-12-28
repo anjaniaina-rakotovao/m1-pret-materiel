@@ -37,7 +37,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 |1h 2 min | 4 | ralisation du cahier de charge pour details.php| | |
 |17 min | 5 |éviter les répétitions en insérant require des deux nouveaux fichier header et footer, spécialement pour les parties répétitifs | | |
 | 33 | 6 | faire les champs de recherche| | |
-| | 7 | | | |
+|10 | 7 | faire les recherches multicritères | | |
 
 ### Questions posées par le TP
 
@@ -252,6 +252,7 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Réponse rejetée ou modifiée** :
 - **Vérification effectuée** :
 - **Apprentissage** :
+
 --- 
 
 
@@ -268,10 +269,10 @@ Message d'erreur PHP ou SQL copié exactement, avec le fichier et la ligne indiq
 
 ## 7. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :
-- **Démarche suivie** :
+- **Défi choisi** (A, B, C ou D) : B
+- **Démarche suivie** : ajouter avec OR pour les autres colonnes dans la requête de recherche
 - **Résultat** (captures dans `journal/seance-02/captures/`) :
-- **Limites constatées** :
+- **Limites constatées** :dans le cas où il y a plusieurs colonnes
 
 ---
 

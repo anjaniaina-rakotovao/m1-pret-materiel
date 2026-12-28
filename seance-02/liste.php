@@ -4,7 +4,7 @@ require __DIR__ . '/inc/db.php';
 $pdo = connecter();
 
 $recherchedesignation = $_GET['recherchedesignation'] ?? '';
-$stmt = $pdo->prepare('SELECT * FROM equipements WHERE designation LIKE :recherche ORDER BY reference');
+$stmt = $pdo->prepare('SELECT * FROM equipements WHERE designation LIKE :recherche OR reference LIKE :recherche OR etat LIKE :recherche ORDER BY reference');
 $stmt->execute(['recherche' => '%' . $recherchedesignation . '%']);
 $equipements = $stmt->fetchAll();
 // $equipements = $pdo->query("SELECT * FROM equipements WHERE designation LIKE '%$recherchedesignation%' ORDER BY reference")->fetchAll();
@@ -27,6 +27,14 @@ $equipements = $stmt->fetchAll();
 
     <main class="container">
         <h2>Équipements</h2>
+        <div class="input-group">
+            <form action="" method="get">
+                <input type="text" class="form-control" placeholder="Rechercher" aria-label="Rechercher" name="recherchedesignation" id="recherchedesignation">
+                <button class="btn btn-outline-secondary" type="submit" id="rechercher">
+                    <i class="bi bi-search"></i>
+                </button>
+            </form>
+        </div>
         <table class="table table-striped table-hover align-middle">
             <thead>
                 <tr>
@@ -34,21 +42,6 @@ $equipements = $stmt->fetchAll();
                     <th>Désignation</th>
                     <th>État</th>
                     <th>Action</th>
-                </tr>
-                <tr>
-                    <th></th>
-                    <th>
-                        <div class="input-group">
-                            <form action="" method="get">
-                                <input type="text" class="form-control" placeholder="Rechercher" aria-label="Rechercher" name="recherchedesignation" id="recherchedesignation">
-                                <button class="btn btn-outline-secondary" type="submit" id="rechercher">
-                                    <i class="bi bi-search"></i>
-                                </button>
-                            </form>
-                        </div>
-                    </th>
-                    <th></th>
-                    <th></th>
                 </tr>
             </thead>
             <tbody>
