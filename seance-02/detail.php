@@ -1,3 +1,24 @@
+<?php
+    require __DIR__ . '/inc/db.php';
+    $pdo = connecter();
+
+    $id_produit = $_GET['id'];
+    $stmtproduit = $pdo ->prepare('select * from equipements where id = :id');
+    $stmtproduit->execute(['id' => $id_produit]);
+    $produit = $stmtproduit->fetch();
+
+    
+if (!$produit) {
+    http_response_code(404);
+    echo "Erreur 404 : équipement introuvable. identifiant invalide ou inexistant";
+    exit;
+}
+
+    $stmtliste_pret = $pdo ->prepare('select * from prets where equipement_id = :id ORDER BY date_sortie desc');
+    $stmtliste_pret->execute(['id' => $id_produit]);
+    $liste_pret = $stmtliste_pret->fetchAll();
+
+?>
 <!DOCTYPE html>
 <html lang="fr">
 
@@ -46,15 +67,19 @@
     <main class="container">
         <h2>Détail matériel</h2>
         <a href="liste.php">retour à la liste</a>
-        <form action="formulaire.php">
-            <p><span id="reference"></span> . <span id="designation"></span> . <span id="etat"></span></p>
-            <button type="submit">Emprunter</button>
-        </form>  
-        <p>Historique des prêts</p>   
-        <ul>
-            <li>Rakoto · 12/11 → 14/11 </li>
-            <li>Rasoa · 03/11 → 05/11</li>
-        </ul>   
+            <p><?= e($produit['reference']) ?> . <?= e($produit['designation']) ?> . <?= e($produit['etat']) ?></p>
+            <form action="formulaire.php" method="get">
+            <?php if ($produit['etat'] == 'Disponible') : ?>
+                <input type="hidden" name="equipement" value="<?= (int) $produit['id'] ?>">
+                <button type="submit">Emprunter</button>
+            <?php endif; ?>
+            </form>
+            <p>Historique des prêts</p>
+            <ul>
+                <?php foreach($liste_pret as $pret) : ?>
+                <li> <?= e($pret['emprunteur']) ?> · <?= e($pret['date_sortie']) ?> → <?= e($pret['date_retour_prevue']) ?> </li>
+                <?php endforeach;?>
+            </ul>
     </main>
     <footer class="border-top mt-5 py-3 text-center text-body-secondary">
         <p>© 2026 ITUniversity</p>
@@ -72,8 +97,6 @@
         document.getElementById("designation").textContent = designation;
         document.getElementById("etat").textContent = etat;
         document.getElementById("etat").classList.add(...classe.split(" "));
-
-    
     </script>
 </body>
 

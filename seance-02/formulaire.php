@@ -52,7 +52,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $stmt->execute(['id' => $equipementid]);
 
             $pdo->commit();
-            header('Location: liste.php');
+            header('Location: detail.php?id=' . (int) $equipementid);
             exit;
         } catch (PDOException $e) {
             if ($pdo->inTransaction()) {

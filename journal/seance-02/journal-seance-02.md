@@ -33,8 +33,8 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 |---|---|---|---|---|
 | 30 min | 1 | remplissage des cases vides |completer les parties vides du PDO | documentation sur PDO |
 | 25 min| 2 | utilisation du boucle et condition dans l'affichage des listes | | |
-|87 | 3 | | | |
-| | 4 | | | |
+|2h | 3 | réalisation du cahier de charge | | |
+|1h 2 min | 4 | ralisation du cahier de charge pour details.php| | |
 | | 5 | | | |
 | | 6 | | | |
 | | 7 | | | |
@@ -67,12 +67,12 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 | Test | Résultat observé | Conforme au cahier des charges ? |
 |---|---|---|
-| Formulaire vide | | |
-| E-mail invalide | | |
-| Retour antérieur à la sortie | | |
-| Prêt valide : prêt enregistré, état de l'équipement modifié | | |
-| Actualisation (F5) après enregistrement | | |
-| Équipement déjà prêté, valeur du champ modifiée dans les outils de développement | | |
+| Formulaire vide | demander de remplir les cases obligatoires avant de soumettre| oui |
+| E-mail invalide | demander de ressaisir l'email | oui |
+| Retour antérieur à la sortie | erreur disant que la date de retour doit être supérieur | oui |
+| Prêt valide : prêt enregistré, état de l'équipement modifié | création d'une nouvelle prêté et statut vers prêté| oui |
+| Actualisation (F5) après enregistrement | l'enregistrement ne de se refait pas grâce au header | oui|
+| Équipement déjà prêté, valeur du champ modifiée dans les outils de développement | 0 erreurs , le changement de statut se refait même si il a déjà été fait| non |
 
 ---
 
@@ -222,6 +222,16 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Réponse rejetée ou modifiée** :
 - **Vérification effectuée** :
 - **Apprentissage** : 
+
+### Échange n° 11
+
+- **Partie / niveau** :Partie 4 , niveau 2
+- **Essai seul avant le prompt** :37
+- **Prompt envoyé** : comment renvoyer le code http 404 ? dans du php/html
+- **Réponse retenue** : http_response_code(404);
+- **Réponse rejetée ou modifiée** :
+- **Vérification effectuée** :
+- **Apprentissage** : 
 --- 
 
 
@@ -232,6 +242,7 @@ Message d'erreur PHP ou SQL copié exactement, avec le fichier et la ligne indiq
 | Message d'erreur exact | Cause trouvée | Correction | Comment l'éviter |
 |---|---|---|---|
 | Fatal error: Uncaught PDOException: SQLSTATE[HY000]: General error: 25 column index out of range in /Users/zoelisoaanjaniaina/Documents/anjaniaina/master/sceance/m1-pret-materiel/seance-02/formulaire.php:47 Stack trace: #0 /Users/zoelisoaanjaniaina/Documents/anjaniaina/master/sceance/m1-pret-materiel/seance-02/formulaire.php(47): PDOStatement->execute(Array) #1 {main} thrown in /Users/zoelisoaanjaniaina/Documents/anjaniaina/master/sceance/m1-pret-materiel/seance-02/formulaire.php on line 47|faute de frappe dans les execute storie au lieur de sortie | changer en sortie | toujours vérifier |
+|Fatal error: Uncaught TypeError: Cannot access offset of type string on string in /Users/zoelisoaanjaniaina/Documents/anjaniaina/master/sceance/m1-pret-materiel/seance-02/detail.php:70 Stack trace: #0 {main} thrown in /Users/zoelisoaanjaniaina/Documents/anjaniaina/master/sceance/m1-pret-materiel/seance-02/detail.php on line 70|fetch ne prends qu'une seule ligne|fetchAll|utiliser fetch pour une seule ligne et fetchAll pour plusieurs lignes|
 
 ---
 
