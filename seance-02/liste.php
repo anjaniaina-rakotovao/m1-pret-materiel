@@ -2,7 +2,12 @@
 require __DIR__ . '/inc/db.php';
 
 $pdo = connecter();
-$equipements = $pdo->query('SELECT * FROM equipements ORDER BY reference')->fetchAll();
+
+$recherchedesignation = $_GET['recherchedesignation'] ?? '';
+$stmt = $pdo->prepare('SELECT * FROM equipements WHERE designation LIKE :recherche ORDER BY reference');
+$stmt->execute(['recherche' => '%' . $recherchedesignation . '%']);
+$equipements = $stmt->fetchAll();
+// $equipements = $pdo->query("SELECT * FROM equipements WHERE designation LIKE '%$recherchedesignation%' ORDER BY reference")->fetchAll();
 ?>
 
 <!DOCTYPE html>
@@ -13,11 +18,12 @@ $equipements = $pdo->query('SELECT * FROM equipements ORDER BY reference')->fetc
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Équipements | Prêt de matériel</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <link href="css/style.css" rel="stylesheet">
 </head>
 
 <body>
-     <?php require __DIR__ . '/inc/header.php'; ?>
+    <?php require __DIR__ . '/inc/header.php'; ?>
 
     <main class="container">
         <h2>Équipements</h2>
@@ -28,6 +34,21 @@ $equipements = $pdo->query('SELECT * FROM equipements ORDER BY reference')->fetc
                     <th>Désignation</th>
                     <th>État</th>
                     <th>Action</th>
+                </tr>
+                <tr>
+                    <th></th>
+                    <th>
+                        <div class="input-group">
+                            <form action="" method="get">
+                                <input type="text" class="form-control" placeholder="Rechercher" aria-label="Rechercher" name="recherchedesignation" id="recherchedesignation">
+                                <button class="btn btn-outline-secondary" type="submit" id="rechercher">
+                                    <i class="bi bi-search"></i>
+                                </button>
+                            </form>
+                        </div>
+                    </th>
+                    <th></th>
+                    <th></th>
                 </tr>
             </thead>
             <tbody>
@@ -69,11 +90,11 @@ $equipements = $pdo->query('SELECT * FROM equipements ORDER BY reference')->fetc
         </table>
     </main>
 
-     <?php require __DIR__ . '/inc/footer.php'; ?>
+    <?php require __DIR__ . '/inc/footer.php'; ?>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script>
         const bouton = document.getElementById("theme");
-        bouton.addEventListener("click", function () {
+        bouton.addEventListener("click", function() {
             const themeActual = document.documentElement.getAttribute("data-bs-theme");
             if (themeActual === "dark") {
                 document.documentElement.setAttribute("data-bs-theme", "light");

@@ -36,7 +36,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 |2h | 3 | réalisation du cahier de charge | | |
 |1h 2 min | 4 | ralisation du cahier de charge pour details.php| | |
 |17 min | 5 |éviter les répétitions en insérant require des deux nouveaux fichier header et footer, spécialement pour les parties répétitifs | | |
-| | 6 | | | |
+| 33 | 6 | faire les champs de recherche| | |
 | | 7 | | | |
 
 ### Questions posées par le TP
@@ -59,7 +59,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 **Partie 6 : une requête préparée suffit-elle à elle seule à protéger l'application ? L'échappement HTML et la requête préparée sont-ils interchangeables ?**
 
-> Réponse :
+> Réponse : On peut dire que la requête préparé arrive déjà a proteger ce qu'il peut protegere, sutout les injections sql. Non, l'échappement html sert a protéger les données affichés mais les requêtes prépares protègent ce quit entrent. 
 
 ---
 
@@ -242,6 +242,16 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Réponse rejetée ou modifiée** :
 - **Vérification effectuée** :
 - **Apprentissage** : pour le class actif savoir d'abord quel est la page utilisé actuellement
+
+### Échange n° 14
+
+- **Partie / niveau** :Partie 6 , niveau 2
+- **Essai seul avant le prompt** :7min
+- **Prompt envoyé** : dans un requete sql, comment mettre les pourcentage pour faire les recherche s?
+- **Réponse retenue** : dans le execute et mettre dans les deux sens, c'est à dire à la fin et au début
+- **Réponse rejetée ou modifiée** :
+- **Vérification effectuée** :
+- **Apprentissage** :
 --- 
 
 
