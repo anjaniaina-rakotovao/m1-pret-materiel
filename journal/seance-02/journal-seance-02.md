@@ -4,7 +4,7 @@
 |---|---|
 | **Numéro ETU** | ETU003160 |
 | **Nom et prénom** | RAKOTOVAO Anjaniaina|
-| **Date** | 22 Décembre 2026 |
+| **Date** | 28 Décembre 2026 |
 | **Durée réelle** | |
 | **Dépôt public** | |
 | **Chemin de ce journal** | `journal/seance-02/journal-seance-02.md` |
@@ -35,7 +35,7 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 | 25 min| 2 | utilisation du boucle et condition dans l'affichage des listes | | |
 |2h | 3 | réalisation du cahier de charge | | |
 |1h 2 min | 4 | ralisation du cahier de charge pour details.php| | |
-| | 5 | | | |
+|17 min | 5 |éviter les répétitions en insérant require des deux nouveaux fichier header et footer, spécialement pour les parties répétitifs | | |
 | | 6 | | | |
 | | 7 | | | |
 
@@ -51,11 +51,11 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 **Partie 3 : que se passe-t-il à l'actualisation (F5) après un enregistrement ? Le résultat serait-il le même sans redirection ?**
 
-> Réponse :
+> Réponse :A l'actualisation apres un enregistrement, la page de liste s'actualise juste mais rien ne se passe en parallele, sans redirection, le formulaire redemandera de valider de renvoyer le formulaire, c'est à dire de faire une double enregistrement
 
 **Partie 5 : combien de lignes étaient identiques entre vos pages avant la factorisation ? Quelle différence entre `include` et `require` ? Qu'y a-t-il de fragile dans le partage de variables entre fichiers ?**
 
-> Réponse :
+> Réponse :Il y avait 31 lignes identiques dans les fichiers. La différence c'est que pour include, la page s'insère mais dans le cas ou si le fichier est introuvable, la page se recharge mais avec une erreur sur la partie introuvable, dans le cas require, la page ne s'affiche même pas car le fichier est réquis et est necessaire, la page ne se charge même pas. Il est fragile car les variables ne sont pas accessibles partout.
 
 **Partie 6 : une requête préparée suffit-elle à elle seule à protéger l'application ? L'échappement HTML et la requête préparée sont-ils interchangeables ?**
 
@@ -206,7 +206,7 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 ### Échange n° 10
 
 - **Partie / niveau** :Partie 3 , niveau 2
-- **Essai seul avant le prompt** :24
+- **Essai seul avant le prompt** :24min
 - **Prompt envoyé** : comment faire des transaction en php
 - **Réponse retenue** : beginTransaction(), commit(), rollback()
 - **Réponse rejetée ou modifiée** :
@@ -223,15 +223,25 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Vérification effectuée** :
 - **Apprentissage** : 
 
-### Échange n° 11
+### Échange n° 12
 
 - **Partie / niveau** :Partie 4 , niveau 2
-- **Essai seul avant le prompt** :37
+- **Essai seul avant le prompt** :37min
 - **Prompt envoyé** : comment renvoyer le code http 404 ? dans du php/html
 - **Réponse retenue** : http_response_code(404);
 - **Réponse rejetée ou modifiée** :
 - **Vérification effectuée** :
 - **Apprentissage** : 
+
+### Échange n° 13
+
+- **Partie / niveau** :Partie 5 , niveau 2
+- **Essai seul avant le prompt** :8min
+- **Prompt envoyé** : comment inclure des pages php dans un autre php ?
+- **Réponse retenue** : via inclure ou require
+- **Réponse rejetée ou modifiée** :
+- **Vérification effectuée** :
+- **Apprentissage** : pour le class actif savoir d'abord quel est la page utilisé actuellement
 --- 
 
 
