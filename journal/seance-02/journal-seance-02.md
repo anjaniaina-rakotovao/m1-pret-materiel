@@ -280,36 +280,36 @@ Message d'erreur PHP ou SQL copié exactement, avec le fichier et la ligne indiq
 
 **1. Différence entre GET et POST, avec un usage de chacun dans l'application**
 
-> 
+> POST pour les données envoyés via les formulaire, et GET pour les données déjà existant que ce soit par URL ou lors du chargement de la page
 
 **2. Pourquoi une requête préparée plutôt qu'une concaténation ?**
 
-> 
+> Pour éviter les injéctions SQL mais preparer les valeurs que l'on veut introduire pour qu'il ne construit pas la requête, mais qu'il l'insère comme valeur dans la requête. 
 
 **3. Rôle de `htmlspecialchars`, et faille évitée**
 
-> 
+> Je ne sais pas vraiment encore.
 
 **4. Pourquoi rediriger après un POST réussi ?**
 
-> 
+> Pour ec=viter de renvoyer le formulaire et d'enregistrer deux fois les données.
 
 **5. Différence entre `include` et `require`**
 
-> 
+> Require pour les fichiers vraiment requis obligatoire pour faire marcher la page, include reste optionnelle si les fichiers sont intouvables.
 
 **6. Deux défauts de l'organisation actuelle du code (une page, un fichier)**
 
-> 
+> toutes les requêtes alourdissent la partie php du fichier
 
 ---
 
 ## 9. Bilan
 
-- **Une notion maintenant claire** :
-- **Une notion encore floue** :
+- **Une notion maintenant claire** :include et require 
+- **Une notion encore floue** : l'échappement html
 - **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :
-- **Part du travail assistée par l'IA** (estimation en %) :
+- **Part du travail assistée par l'IA** (estimation en %) : 60%
 - **Trois répétitions ou défauts repérés dans mon code actuel** (pour la séance 3) :
   1.
   2.
@@ -320,19 +320,19 @@ Message d'erreur PHP ou SQL copié exactement, avec le fichier et la ligne indiq
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Écrire du SQL (CREATE, INSERT, SELECT) | ☐ | ☐ | ☐ | ☐ |
-| Connexion et requêtes avec PDO | ☐ | ☐ | ☐ | ☐ |
-| Requêtes préparées | ☐ | ☐ | ☐ | ☐ |
-| Traitement d'un formulaire POST | ☐ | ☐ | ☐ | ☐ |
-| Échappement et failles XSS | ☐ | ☐ | ☐ | ☐ |
+| Écrire du SQL (CREATE, INSERT, SELECT) | ☐ | ☐ | X | ☐ |
+| Connexion et requêtes avec PDO | ☐ | ☐ | X | ☐ |
+| Requêtes préparées | ☐ | ☐ | ☐ | X |
+| Traitement d'un formulaire POST | ☐ | X | ☐ | ☐ |
+| Échappement et failles XSS | ☐ | X | ☐ | ☐ |
 
 ---
 
 ## 10. Liste de contrôle avant rendu
 
-- [ ] `php init.php` recrée la base sans erreur
-- [ ] Numéro ETU renseigné en tête de journal
-- [ ] Journal placé dans `journal/seance-02/` du dépôt public
-- [ ] Captures dans `journal/seance-02/captures/`
-- [ ] Sources placées dans `seance-02/`, fichier `.sqlite` non versionné, commits poussés
-- [ ] Tag `seance-02` créé et poussé
+- [ X ] `php init.php` recrée la base sans erreur
+- [ X ] Numéro ETU renseigné en tête de journal
+- [ X ] Journal placé dans `journal/seance-02/` du dépôt public
+- [ X ] Captures dans `journal/seance-02/captures/`
+- [ X ] Sources placées dans `seance-02/`, fichier `.sqlite` non versionné, commits poussés
+- [ X ] Tag `seance-02` créé et poussé
