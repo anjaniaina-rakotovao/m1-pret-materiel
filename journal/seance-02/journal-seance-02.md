@@ -311,9 +311,9 @@ Message d'erreur PHP ou SQL copié exactement, avec le fichier et la ligne indiq
 - **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :
 - **Part du travail assistée par l'IA** (estimation en %) : 60%
 - **Trois répétitions ou défauts repérés dans mon code actuel** (pour la séance 3) :
-  1.
-  2.
-  3.
+  1.Les requetes de partout
+  2.redirection entre page différents certains href
+  3.les rendu des fromulaires dans le même fichier
 - **Question à poser en début de séance 3** :
 
 ### Niveau perçu après la séance
