@@ -37,7 +37,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
 | 40 min | 1 | arrangement des codes, et amélioration de la structure et de la sécurité du code| | |
-| 37 min| 2 | | | |
+| 1h 18 min| 2 | faire marcher les routes et les indexs | rempplir les champs | documentation sur internet |
 | | 3 | | | |
 | | 4 | | | |
 | | 5 | | | |
