@@ -133,6 +133,40 @@ return $chemin === '/' ? '/' : ___($chemin, '/')
 - **Vérification effectuée (documentation, test, relecture du code)** :
 - **Apprentissage (une phrase, avec vos mots)** :
 
+### Échange n° 5
+
+- **Partie / niveau** :Partie 2, Niveau 1
+- **Essai seul avant le prompt (durée, résultat)** :6 minute
+- **Prompt envoyé** :dans la déclaration d'une route en php, comment préciser que c'est integer ? dans du php brute
+- **Réponse retenue (résumé)** [0-9]+ pour les chiffres
+- **Réponse rejetée ou modifiée, avec la raison** :
+- **Vérification effectuée (documentation, test, relecture du code)** :
+- **Apprentissage (une phrase, avec vos mots)** :
+
+### Échange n° 6
+
+- **Partie / niveau** :Partie 2, Niveau 1
+- **Essai seul avant le prompt (durée, résultat)** :12 minute
+- **Prompt envoyé** :qu'est ce qui est attendu ici, que veut cette partie dire ?
+
+if (___($motif, $chemin, $trouve) !== 1) {
+            continue;
+        }
+- **Réponse retenue (résumé)** preg_match()
+- **Réponse rejetée ou modifiée, avec la raison** :
+- **Vérification effectuée (documentation, test, relecture du code)** :
+- **Apprentissage (une phrase, avec vos mots)** :au lieu de créer sa popre fonction pour chercher une expression dans une liste, on peut utiliser  directement preg_match()
+
+### Échange n° 7
+
+- **Partie / niveau** :Partie 2, Niveau 1
+- **Essai seul avant le prompt (durée, résultat)** :12 minute
+- **Prompt envoyé** :que fait array_shift? et array_map?
+- **Réponse retenue (résumé)** array_shift enlève le premiere élément d'un tableau, array_map applique une fonction à un contenu de tableau
+- **Réponse rejetée ou modifiée, avec la raison** :
+- **Vérification effectuée (documentation, test, relecture du code)** :
+- **Apprentissage (une phrase, avec vos mots)** :
+
 ---
 
 ## 6. Erreurs et corrections
