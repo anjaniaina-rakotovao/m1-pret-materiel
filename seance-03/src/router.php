@@ -19,7 +19,14 @@ function repartir(string $methode, string $chemin, array $routes): void
     }
 
     if ($chemin_connu) {
-        erreur(http_response_code(405), 'Méthode non autorisée pour cette adresse.');
+        erreur(405, 'Méthode non autorisée pour cette adresse.');
     }
-    erreur(http_response_code(404), 'Page introuvable.');
+    erreur(404, 'Page introuvable.');
+}
+
+function erreur(int $code, string $message): void
+{
+    http_response_code($code);
+    echo $message;
+    exit;
 }

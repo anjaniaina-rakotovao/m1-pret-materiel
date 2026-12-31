@@ -37,7 +37,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
 | 40 min | 1 | arrangement des codes, et amélioration de la structure et de la sécurité du code| | |
-| | 2 | | | |
+| 37 min| 2 | | | |
 | | 3 | | | |
 | | 4 | | | |
 | | 5 | | | |
@@ -47,11 +47,11 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 **Partie 1 : quelle différence de comportement entre `/equipements` et `/equipements/` avant et après `rtrim` ? Pourquoi `public/` est-il passé en racine du serveur plutôt que `seance-03/` ?**
 
-> Réponse : La différence de comportement entre /equipements et /equipements/ avant et après rtrim est que on obtient les mêmes chaines de caractères après cette fonction. La fonction rtrim retire le dernier / pour celui qui en a. Vu que seance 03 est la racine du projet, on y met le dossier public. La raison est que le serveru qui va l'envoyer vers le navigateur pourra voir le dossier, tout en sachant que le dossier public est le seul qui peut être vu par le navigateur.
+> Réponse : La différence de comportement entre /equipements et /equipements/ avant et après rtrim est que on obtient les mêmes chaines de caractères après cette fonction. La fonction rtrim retire le dernier / pour celui qui en a. Vu que seance 03 est la racine du projet, on y met le dossier public. La raison est que le serveru qui va l'envoyer vers le navigateur pourra voir le dossier, tout en sachant que le dossier public est le seul qui peut être vu par le navigateur.Il est necessaire de le transformer en int parce que http_response_code va recevoir des int pour éviter les erreurs http.
 
 **Partie 2 : que signifie l'opérateur `...` dans `$action(...)` ? Pourquoi distinguer 404 et 405 ? Quel est l'intérêt de convertir les paramètres en entiers à cet endroit ?**
 
-> Réponse :
+> Réponse : ... dans actions signifie de repartir le tableau par colonne en plusieurs arguments, au lieu d'avoir une seule argument de une seule tableau. Il faut ditiquer 404 et 405 pour bien différenciers les erreurs par les regles de nomenclatures globales, car ce sont 2 erreurs différents.
 
 **Partie 3 : combien de fichiers PHP sont accessibles directement depuis le navigateur ? Que contenait chaque ancienne page que vous avez désormais écrit une seule fois ?**
 
@@ -167,6 +167,16 @@ if (___($motif, $chemin, $trouve) !== 1) {
 - **Vérification effectuée (documentation, test, relecture du code)** :
 - **Apprentissage (une phrase, avec vos mots)** :
 
+### Échange n° 8
+
+- **Partie / niveau** :Partie 2, Niveau 1
+- **Essai seul avant le prompt (durée, résultat)** :5 minute
+- **Prompt envoyé** :comments appeler des données déclarés dans un autre fichier qui ne retourne que ces données ?
+- **Réponse retenue (résumé)** dans le require le mettre direcetement dans un variable.
+- **Réponse rejetée ou modifiée, avec la raison** :
+- **Vérification effectuée (documentation, test, relecture du code)** :
+- **Apprentissage (une phrase, avec vos mots)** :
+
 ---
 
 ## 6. Erreurs et corrections
@@ -175,7 +185,16 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 | Message d'erreur exact | Cause trouvée | Correction | Comment l'éviter |
 |---|---|---|---|
-| | | | |
+| Warning: require(/Users/zoelisoaanjaniaina/Documents/anjaniaina/master/sceance/m1-pret-materiel/seance-03/public/src/router.php): Failed to open stream: No such file or directory in /Users/zoelisoaanjaniaina/Documents/anjaniaina/master/sceance/m1-pret-materiel/seance-03/public/index.php on line 3
+
+Fatal error: Uncaught Error: Failed opening required '/Users/zoelisoaanjaniaina/Documents/anjaniaina/master/sceance/m1-pret-materiel/seance-03/public/src/router.php' (include_path='.:/opt/homebrew/Cellar/php/8.5.9/share/php/pear') in /Users/zoelisoaanjaniaina/Documents/anjaniaina/master/sceance/m1-pret-materiel/seance-03/public/index.php:3 Stack trace: #0 {main} thrown in /Users/zoelisoaanjaniaina/Documents/anjaniaina/master/sceance/m1-pret-materiel/seance-03/public/index.php on line 3| j'ai utilisé _DIR_ alors que les dossiers ne sont pas dans public, donc on ne les voit pas| ajouter .. | |
+|---|---|---|---|
+|<br />
+<b>Fatal error</b>:  Uncaught Error: Call to undefined function action_liste() in /Users/zoelisoaanjaniaina/Documents/anjaniaina/master/sceance/m1-pret-materiel/seance-03/src/router.php:17
+Stack trace:
+#0 /Users/zoelisoaanjaniaina/Documents/anjaniaina/master/sceance/m1-pret-materiel/seance-03/public/index.php(8): repartir('GET', '/equipements', Array)
+#1 {main}
+  thrown in <b>/Users/zoelisoaanjaniaina/Documents/anjaniaina/master/sceance/m1-pret-materiel/seance-03/src/router.php</b> on line <b>17</b><br | la fonction repartir appelle les actions dans routes.php alors que les actions n'existenent pas encore| creer action.php ||
 
 ---
 
